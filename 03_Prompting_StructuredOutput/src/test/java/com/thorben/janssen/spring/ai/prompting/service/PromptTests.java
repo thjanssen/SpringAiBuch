@@ -19,7 +19,7 @@ class PromptTests {
 
 	@Test
 	void test() {
-        var question = "Name 3 important interfaces Spring AI.";
+        var question = "Nenne 3 wichtige Interfaces in Spring AI.";
         var response = chatService.chat(question).collect(Collectors.joining()).block();
         logger.info(response);
 

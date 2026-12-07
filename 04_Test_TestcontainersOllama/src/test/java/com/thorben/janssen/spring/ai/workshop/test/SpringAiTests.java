@@ -23,7 +23,7 @@ import org.testcontainers.ollama.OllamaContainer;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@SpringBootTest
+@SpringBootTest(properties = "spring.ai.ollama.chat.model=qwen3:4b")
 @Import(TestcontainersConfiguration.class)
 class SpringAiTests {
 
@@ -39,15 +39,15 @@ class SpringAiTests {
     @Qualifier("bespokeContainer")
     private OllamaContainer ollamaContainer;
 
-	@Test
-	void testRelevancy() {
-        var question = "Tell me something about the solar system";
+    @Test
+    void testRelevancy() {
+        var question = "Wie schwer ist eine Tonne? Verzichte auf weitere Erläuterungen zu anderen Gewichtseinheiten.";
         var response = chatService.chat(question).collect(Collectors.joining()).block();
-        logger.info("LLM Response: "+response);
+        logger.info("LLM Antwort: "+response);
 
         var evaluator = new RelevancyEvaluator(chatClientBuilder);
         var documents = List.of(
-                new Document("A metric ton, also known as a tonne, is equal to 1,000 kilograms.")
+                new Document("Eine metrische Tonne wiegt 1000kg")
         );
         var evalRequest = new EvaluationRequest(question, documents, response);
         var evalResponse = evaluator.evaluate(evalRequest);
@@ -58,9 +58,9 @@ class SpringAiTests {
 
     @Test
     void testFacts() {
-        var question = "How many kg are in a metric ton?";
+        var question = "Wie schwer ist eine Tonne? Verzichte auf weitere Erläuterungen zu anderen Gewichtseinheiten.";
         var response = chatService.chat(question).collect(Collectors.joining()).block();
-        logger.info("LLM Response: "+response);
+        logger.info("LLM Antwort: "+response);
 
         var ollamaApi = OllamaApi.builder().baseUrl(ollamaContainer.getEndpoint()).build();
         var chatModel = OllamaChatModel.builder()
@@ -75,7 +75,7 @@ class SpringAiTests {
                 .defaultAdvisors(SimpleLoggerAdvisor.builder().build());
         var evaluator = FactCheckingEvaluator.builder(chatClientBuilder).build();
         var documents = List.of(
-                new Document("A metric ton, also known as a tonne, is equal to 1,000 kilograms.")
+                new Document("Eine metrische Tonne wiegt 1000kg")
         );
         var evalRequest = new EvaluationRequest(documents, response);
         var evalResponse = evaluator.evaluate(evalRequest);

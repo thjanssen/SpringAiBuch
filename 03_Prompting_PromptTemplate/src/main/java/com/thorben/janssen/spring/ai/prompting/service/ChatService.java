@@ -29,25 +29,25 @@ public class ChatService {
     }
 
     public Flux<String> chat(String message) {
-        // Define a PromptTemplate with placeholders
-//        var promptTemplate = new PromptTemplate("Answer the following question and provide at least 1 code snippet: {question}");
-//        var promptTemplate = new PromptTemplate(userBasePrompt);
-//        var response = chatClient.prompt(
-//                    promptTemplate.create(Map.of("question", message))
-//                )
-//                .stream()
-//                .content();
-
-        // Define a PromptTemplate with a customized Renderer
-        var promptTemplate = PromptTemplate.builder()
-                .renderer(StTemplateRenderer.builder().startDelimiterToken('$').endDelimiterToken('$').build())
-                .template("Answer the following question and provide at least 1 code snippet. $question$")
-                .build();
+        // Definiere ein PromptTemplate mit Platzhalter
+        var promptTemplate = new PromptTemplate("Beantworte die folgende Frage und zeige mind. 1 Codebeispiel: {Frage}");
+        //        var promptTemplate = new PromptTemplate(userBasePrompt);
         var response = chatClient.prompt(
-                        promptTemplate.create(Map.of("question", message))
+                    promptTemplate.create(Map.of("Frage", message))
                 )
                 .stream()
                 .content();
+
+        // Definiere ein PromptTemplate mit eigenem Renderer
+        // var promptTemplate = PromptTemplate.builder()
+        //         .renderer(StTemplateRenderer.builder().startDelimiterToken('$').endDelimiterToken('$').build())
+        //         .template("Beantworte die folgende Frage und zeige mind. 1 Codebeispiel: $Frage$")
+        //         .build();
+        // var response = chatClient.prompt(
+        //                 promptTemplate.create(Map.of("Frage", message))
+        //         )
+        //         .stream()
+        //         .content();
 
 
         return response;

@@ -11,6 +11,7 @@ interface TextToSpeechModel
 interface TranscriptionModel
 interface EmbeddingModel
 interface ModerationModel
+interface DecisionModel
 
 interface StreamingChatModel
 interface StreamingTextToSpeechModel
@@ -25,6 +26,7 @@ ImageModel -[hidden]right- TextToSpeechModel
 TextToSpeechModel -[hidden]right- TranscriptionModel
 TranscriptionModel -[hidden]right- EmbeddingModel
 EmbeddingModel -[hidden]right- ModerationModel
+ModerationModel -[hidden]right- DecisionModel
 
 TextToSpeechModel -[hidden]down- StreamingChatModel
 StreamingChatModel -[hidden]right- StreamingTextToSpeechModel
@@ -38,6 +40,7 @@ Model <|-- TextToSpeechModel
 Model <|-- TranscriptionModel
 Model <|-- EmbeddingModel
 Model <|-- ModerationModel
+Model <|-- DecisionModel
 
 StreamingChatModel <|-- ChatModel
 StreamingTextToSpeechModel <|-- TextToSpeechModel

@@ -1,1 +1,1 @@
-Answer the following question and provide at least 1 code snippet: {question}
+Beantworte die folgende Frage und zeige mind. 1 Codebeispiel: {Frage}

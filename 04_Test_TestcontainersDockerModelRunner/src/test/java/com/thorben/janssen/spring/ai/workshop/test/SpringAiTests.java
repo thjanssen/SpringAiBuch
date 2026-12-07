@@ -35,15 +35,15 @@ class SpringAiTests {
 
 	@Test
 	void testRelevancy() {
-        var question = "Tell me something about the solar system";
+        var question = "Wie schwer ist eine Tonne? Verzichte auf weitere Erläuterungen zu anderen Gewichtseinheiten.";
         var response = chatService.chat(question).collect(Collectors.joining()).block();
-        logger.info("LLM Response: "+response);
+        logger.info("LLM Antwort: "+response);
 
         var evaluator = new RelevancyEvaluator(chatClientBuilder);
         var documents = List.of(
-                new Document("A metric ton, also known as a tonne, is equal to 1,000 kilograms.")
+                new Document("Eine metrische Tonne wiegt 1000kg")
         );
-        var evalRequest = new EvaluationRequest(documents, response);
+        var evalRequest = new EvaluationRequest(question, documents, response);
         var evalResponse = evaluator.evaluate(evalRequest);
 
         logger.info(evalResponse.toString());
