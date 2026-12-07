@@ -42,7 +42,7 @@ class SpringAiTests {
 
         var evaluator = RelevancyEvaluator.builder().chatClientBuilder(chatClientBuilder).build();
         var documents = List.of(
-                new Document("Eine metrische Tonne wiegt 1000kg")
+                new Document("Eine metrische Tonne wiegt 1000kg.")
         );
         var evalRequest = new EvaluationRequest(question, documents, response);
         var evalResponse = evaluator.evaluate(evalRequest);
@@ -73,7 +73,7 @@ class SpringAiTests {
                 .defaultAdvisors(SimpleLoggerAdvisor.builder().build());
         var evaluator = FactCheckingEvaluator.builder(chatClientBuilder).build();
         var documents = List.of(
-                new Document("Eine metrische Tonne wiegt 1000kg")
+                new Document("Eine metrische Tonne wiegt 1000kg.")
         );
         var evalRequest = new EvaluationRequest(documents, response);
         var evalResponse = evaluator.evaluate(evalRequest);

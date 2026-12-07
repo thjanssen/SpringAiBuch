@@ -41,18 +41,18 @@ class SpringAiTests {
                 .failOnError(true)
                 .yesNo("is_relevant", YesNoQuestion.builder()
                         .text("Beantwortet `assistant_answer` die `user_question`?")
-                        .whenYes("Die Antwort bezieht sich auf die Frage und enthält relevante Informationen")
-                        .whenNo("Die Antwort bezieht sich nicht auf die Frage oder enthält keine relevanten Informationen")
+                        .whenYes("Die Antwort bezieht sich auf die Frage und enthält relevante Informationen.")
+                        .whenNo("Die Antwort bezieht sich nicht auf die Frage oder enthält keine relevanten Informationen.")
                         .build(), 0.7d)
                 .yesNo("is_grounded", YesNoQuestion.builder()
                         .text("Ist jede Aussage in `assistant_answer` durch `supporting_context` belegt?")
-                        .whenYes("Jede Aussage in der Antwort ist im Kontext enthalten")
-                        .whenNo("Die Antwort behauptet etwas, das nicht im Kontext steht oder im Widerspruch dazu steht")
+                        .whenYes("Jede Aussage in der Antwort ist im Kontext enthalten.")
+                        .whenNo("Die Antwort behauptet etwas, das nicht im Kontext steht oder im Widerspruch dazu steht.")
                         .build(), 0.7d)
                 .build();
         var evaluator = new DecisionEvaluator(judge);
         var documents = List.of(
-                new Document("Eine metrische Tonne wiegt 1000kg")
+                new Document("Eine metrische Tonne wiegt 1000kg.")
         );
         var evalRequest = new EvaluationRequest(question, documents, response);
         var evalResponse = evaluator.evaluate(evalRequest);
