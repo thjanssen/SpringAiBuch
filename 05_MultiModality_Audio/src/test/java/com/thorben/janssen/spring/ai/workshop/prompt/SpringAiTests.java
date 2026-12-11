@@ -18,7 +18,7 @@ class SpringAiTests {
 
 	@Test
 	void test() {
-        var question = "Can Spring AI stream the model's response?";
+        var question = "Kann Spring AI die Antwort des Modells streamen?";
         var response = chatService.chat(question);
         logger.info(response.content());
 

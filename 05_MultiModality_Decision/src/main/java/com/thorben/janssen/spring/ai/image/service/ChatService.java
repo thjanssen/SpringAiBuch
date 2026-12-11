@@ -33,7 +33,7 @@ public class ChatService {
                         .option("springBoot", "Es ist eine allgemeine Frage zu Spring Boot oder zum Erstellen von Anwendungen mit Spring.")
                         .option("springAI", "Es ist eine Frage zur Integration von LLMs in eine Spring-Anwendung.")
                         .option("springDataJpa", "Es ist eine Frage zum Lesen oder Speichern von Daten in einer relationalen Datenbank.")
-                        .option("general", "Es ist eine Frage zu einem beliebigem anderen Thema aus dem Bereich der Softwareentwicklung.")
+                        .option("general", "Es ist eine Frage zu einem beliebigen anderen Thema aus dem Bereich der Softwareentwicklung.")
                         .build()
                         )
                 .question("stimmung", ScoreQuestion.builder()
@@ -48,11 +48,12 @@ public class ChatService {
         if (response.getYesNo("thema").isYes()) {
             return Flux.just(
                 "Die Frage betrifft mit " + response.getYesNo("thema").getProbability() * 100 + "% Wahrscheinlichkeit die Softwareentwicklung. "
-                + "Das betroffene Framework ist mit " + response.getChoice("framework").getConfidence() * 100 + "% Wahrscheinlichkeit " + response.getChoice("framework").getValue() + ". "                + "Die Stimmung der Frage ist mit " + response.getScore("stimmung").getConfidence() * 100 + "% Wahrscheinlichkeit " + mood[response.getScore("stimmung").getNearestLevel()] + ".");
+                + "Das betroffene Framework ist mit " + response.getChoice("framework").getProbability() * 100 + "% Wahrscheinlichkeit " + response.getChoice("framework").getValue() + ". "
+                + "Die Stimmung der Frage hat den Wert " + response.getScore("stimmung").getValue() + ". Die wahrscheinlichste Stimmung ist " + mood[response.getScore("stimmung").getNearestLevel()] + ".");
         } else {
             return Flux.just(
-                "Die Frage betrifft mit " + (1-response.getYesNo("thema").getProbability()) * 100 + "% Wahrscheinlichkeit ein beliebiges anderes Thema."
-                + "Die Stimmung der Frage ist mit " + response.getScore("stimmung").getConfidence() * 100 + "% Wahrscheinlichkeit " + mood[response.getScore("stimmung").getNearestLevel()] + ".");
+                "Die Frage betrifft mit " + (1-response.getYesNo("thema").getProbability()) * 100 + "% Wahrscheinlichkeit ein beliebiges anderes Thema. "
+                + "Die Stimmung der Frage hat den Wert " + response.getScore("stimmung").getValue() + ". Die wahrscheinlichste Stimmung ist " + mood[response.getScore("stimmung").getNearestLevel()] + ".");
         }    
     }
 }

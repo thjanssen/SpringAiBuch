@@ -1,20 +1,17 @@
 package com.thorben.janssen.spring.ai.image.service;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import java.util.Arrays;
+import java.util.Collections;
+
 import org.springframework.ai.embedding.DefaultEmbeddingOptionsBuilder;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.embedding.EmbeddingRequest;
 import org.springframework.stereotype.Service;
-import reactor.core.publisher.Flux;
 
-import java.util.Arrays;
-import java.util.Collections;
+import reactor.core.publisher.Flux;
 
 @Service
 public class ChatService {
-
-    private static final Logger logger = LoggerFactory.getLogger(ChatService.class);
 
     private final EmbeddingModel embeddingModel;
 

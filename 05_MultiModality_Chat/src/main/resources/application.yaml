@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: MultiModality_Image
+
+  ai:
+#    ollama:
+#      chat:
+#        model: gemma3
+    openai:
+      api-key: ${OPENAI_API_KEY}
+#      image:
+#        options:
+#          model:
+
+  mvc:
+    log-request-details: true
+
+logging:
+    level:
+      org:
+        springframework:
+         ai: DEBUG
+#          web: DEBUG
+
+server:
+  error:
+    include-message: always

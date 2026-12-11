@@ -10,11 +10,12 @@ spring:
       api-key: ${OPENAI_API_KEY}
       audio:
         speech:
-          options:
-            voice: echo
-
+          voice: echo
   mvc:
     log-request-details: true
+  web:
+    error:
+      include-message: always
 
 logging:
     level:
@@ -22,7 +23,3 @@ logging:
         springframework:
           ai: DEBUG
           web: DEBUG
-
-server:
-  error:
-    include-message: always

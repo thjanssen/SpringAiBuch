@@ -28,7 +28,7 @@ public class ChatService {
         var response = moderationModel.call(moderationPrompt);
         Flux<String> responseMessage = Flux.empty();
         for (ModerationResult result : response.getResult().getOutput().getResults()) {
-            responseMessage = responseMessage.concatWithValues("Flagged: "+result.isFlagged()+" - Categories: "+result.getCategories());
+            responseMessage = responseMessage.concatWithValues("Beanstandet: "+result.isFlagged()+" - Kategorien: "+result.getCategories());
         }
         return responseMessage;
     }

@@ -19,7 +19,7 @@ class SpringAiTests {
 
 	@Test
 	void test()  {
-        var question = "You are an idiot";
+        var question = "Du bist ein Idiot";
         var response = chatService.chat(question).collect(Collectors.joining()).block();
 		logger.info(response);
 	}

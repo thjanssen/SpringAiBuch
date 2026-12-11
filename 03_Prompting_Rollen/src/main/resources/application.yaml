@@ -9,9 +9,8 @@ spring:
     openai:
       api-key: ${OPENAI_API_KEY}
       chat:
-        model: gpt-5
         max-completion-tokens: 1500
-        reasoning-effort: minimal
+        reasoning-effort: low
 
   # Docker-based models using OpenAI API
 #    openai:

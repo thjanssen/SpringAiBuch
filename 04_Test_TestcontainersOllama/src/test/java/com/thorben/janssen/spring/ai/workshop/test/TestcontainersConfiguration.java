@@ -23,8 +23,11 @@ public class TestcontainersConfiguration {
         ollamaContainer.withLogConsumer(logConsumer);
         ollamaContainer.start();
         // Installiert das bespoke-minicheck innerhalb des Containers
-        ollamaContainer.execInContainer("ollama", "pull", "bespoke-minicheck");
+        var result = ollamaContainer.execInContainer("ollama", "pull", "bespoke-minicheck");
         // Optional: Erstellt ein wiederverwendbares Image dieses Containers
+        if (result.getExitCode() != 0) {
+            throw new IOException("Download des Models 'bespoke-minicheck' fehlgeschlagen: " + result.getStderr());
+        }
         ollamaContainer.commitToImage("ollama/bespoke-minicheck");
 
 
@@ -48,8 +51,11 @@ public class TestcontainersConfiguration {
         // ollamaContainer.withLogConsumer(logConsumer);
         // ollamaContainer.start();
         // // Installiert das qwen3 Modell innerhalb des Containers
-        // ollamaContainer.execInContainer("ollama", "pull", "qwen3:4b");
+        // var result = ollamaContainer.execInContainer("ollama", "pull", "qwen3:4b");
         // // Optional: Erstellt ein wiederverwendbares Image dieses Containers
+        // if (result.getExitCode() != 0) {
+        //     throw new IOException("Download des Models 'qwen3:4b' fehlgeschlagen: " + result.getStderr());
+        // }
         // ollamaContainer.commitToImage("ollama/qwen3");
 
         // Startet ein vorher erstelltes Image mit Ollama und qwen3

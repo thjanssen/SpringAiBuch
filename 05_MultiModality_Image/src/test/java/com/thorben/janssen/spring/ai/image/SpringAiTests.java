@@ -19,13 +19,10 @@ class SpringAiTests {
 	@Autowired
     private ChatService chatService;
 
-    @Autowired
-    private ChatClient.Builder chatClientBuilder;
-
-	@Test
+    @Test
 	void test() throws IOException {
-        var question = "Generate an image of a cat";
-        var response = chatService.multimodalChat(question).collect(Collectors.joining()).block();
+        var imageUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/250px-Cat_November_2010-1a.jpg";
+        var response = chatService.chat(imageUrl).collect(Collectors.joining()).block();
 		logger.info(response);
 	}
 

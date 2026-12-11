@@ -18,7 +18,7 @@ class SpringAiTests {
 
 	@Test
 	void testMultiModel() {
-        var question = "Describe Spring AI in 5 sentences";
+        var question = "Beschreibe Spring AI in 5 Sätzen.";
         var response = chatService.chat(question);
 		logger.info(response.content());
 		Assertions.assertNotNull(response.content());

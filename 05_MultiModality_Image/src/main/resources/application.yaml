@@ -18,8 +18,8 @@ spring:
 logging:
     level:
       org:
-        springframework: DEBUG
-#          ai: DEBUG
+        springframework:
+         ai: DEBUG
 #          web: DEBUG
 
 server:
