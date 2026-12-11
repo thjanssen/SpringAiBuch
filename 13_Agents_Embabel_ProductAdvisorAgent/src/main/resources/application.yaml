@@ -24,7 +24,7 @@ embabel:
         da der Agent den bisherigen Chatverlauf nicht kennt.
       models:
         openai:
-          api-key: ${MyVerySecretChatGptKey}
+          api-key: ${OPENAI_API_KEY}
       # Die Tools des MCP Servers, die der Agent nutzen darf
       tools:
         includes:

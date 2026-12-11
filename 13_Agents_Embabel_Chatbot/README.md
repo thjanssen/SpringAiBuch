@@ -54,7 +54,7 @@ Die Anwendungen müssen in dieser Reihenfolge gestartet werden, weil jede beim S
 ```
 
 Die Module verwenden dieselben Ports wie die Spring AI Variante. Es kann also immer nur eine der beiden Varianten laufen.
-Die Umgebungsvariable `MyVerySecretChatGptKey` muss für die drei Agenten gesetzt sein. Danach ist der Chatbot unter
+Die Umgebungsvariable `OPENAI_API_KEY` muss für die drei Agenten gesetzt sein. Danach ist der Chatbot unter
 `http://localhost:8080` erreichbar. Die Delegation ist im Log (Level `DEBUG`) an den Zeilen `A2A -> Bestell-Agent`
 bzw. `A2A -> Produktberater-Agent` zu sehen.
 

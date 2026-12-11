@@ -4,7 +4,7 @@ spring:
 
   ai:
     anthropic:
-      api-key: ${MyVerySecretAnthropicKey}
+      api-key: ${ANTHROPIC_API_KEY}
       chat:
         model: claude-sonnet-4-5
         web-search-tool:

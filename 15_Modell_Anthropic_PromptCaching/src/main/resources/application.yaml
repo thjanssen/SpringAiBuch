@@ -4,7 +4,7 @@ spring:
 
   ai:
     anthropic:
-      api-key: ${MyVerySecretAnthropicKey}
+      api-key: ${ANTHROPIC_API_KEY}
       chat:
         cache-options:
           strategy: SYSTEM_ONLY

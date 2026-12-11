@@ -9,7 +9,7 @@ spring:
       init:
         pull-model-strategy: when_missing
     openai:
-      api-key: ${MyVerySecretChatGptKey}
+      api-key: ${OPENAI_API_KEY}
 
   mvc:
     log-request-details: true

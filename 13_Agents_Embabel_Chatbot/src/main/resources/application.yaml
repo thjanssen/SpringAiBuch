@@ -9,7 +9,7 @@ embabel:
     platform:
       models:
         openai:
-          api-key: ${MyVerySecretChatGptKey}
+          api-key: ${OPENAI_API_KEY}
 
 # Die Agenten, an die der ChatAgent per A2A-Protokoll delegiert. Die Beschreibung der Agenten
 # holt sich der ChatAgent beim Start von der Agent-Card (<url>/a2a/.well-known/agent.json).

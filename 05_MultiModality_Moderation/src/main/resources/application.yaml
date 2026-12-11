@@ -7,7 +7,7 @@ spring:
 #      chat:
 #        model: gemma3
     openai:
-      api-key: ${MyVerySecretChatGptKey}
+      api-key: ${OPENAI_API_KEY}
 #      image:
 #        options:
 #          model:

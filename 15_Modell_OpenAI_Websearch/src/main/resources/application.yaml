@@ -4,7 +4,7 @@ spring:
 
   ai:
     openai:
-      api-key: ${MyVerySecretChatGptKey}
+      api-key: ${OPENAI_API_KEY}
       chat:
         model: gpt-5-search-api
 

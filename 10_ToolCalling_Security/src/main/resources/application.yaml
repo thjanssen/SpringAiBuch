@@ -7,9 +7,9 @@ spring:
       chat:
         model: qwen3
     openai:
-      api-key: ${MyVerySecretChatGptKey}
+      api-key: ${OPENAI_API_KEY}
     anthropic:
-      api-key: ${MyVerySecretAnthropicKey}
+      api-key: ${ANTHROPIC_API_KEY}
 
   datasource:
     url: jdbc:hsqldb:file:db/orderDb

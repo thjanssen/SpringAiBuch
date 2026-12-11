@@ -7,7 +7,7 @@ spring:
 #      chat:
 #        model: qwen3
     openai:
-      api-key: ${MyVerySecretChatGptKey}
+      api-key: ${OPENAI_API_KEY}
 
   mvc:
     log-request-details: true
