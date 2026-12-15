@@ -51,7 +51,7 @@ class AgentsTests {
         var response = chat(UUID.randomUUID(), "Welche Produkte könnt ihr mir zum Schreiben empfehlen?");
 
         assertTrue(response.contains("Bleistift") || response.contains("Kugelschreiber"), response);
-        // Die Preise kennt nur der Produktberater-Agent aus den Daten des MCP Servers
+        // Die Preise kennt nur der Produktberater-Agent aus den Daten des MCP-Servers
         assertTrue(response.matches("(?s).*(0[.,]80|1[.,]50).*"), response);
     }
 
@@ -81,7 +81,7 @@ class AgentsTests {
         return response;
     }
 
-    /** Fragt die Bestellungen direkt beim MCP Server ab und umgeht damit die Agenten. */
+    /** Fragt die Bestellungen direkt beim MCP-Server ab und umgeht damit die Agenten. */
     private String findOrders(String customer) {
         var result = mcpClient.callTool(
                 McpSchema.CallToolRequest.builder("findByCustomer").arguments(Map.of("customerName", customer)).build());

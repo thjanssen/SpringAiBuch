@@ -50,9 +50,10 @@ public class Resources {
         }
 
         var image = imageResource.getContentAsByteArray();
-        return new McpSchema.BlobResourceContents("image://product/"+productName,
-                "image/png",
-                Base64.getEncoder().encodeToString(image));
+        return McpSchema.BlobResourceContents.builder("image://product/" + productName,
+                        Base64.getEncoder().encodeToString(image))
+                .mimeType("image/png")
+                .build();
     }
 
     @McpComplete(uri = "product-image://{productName}")

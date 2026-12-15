@@ -24,7 +24,7 @@ logging:
 server:
   error:
     include-message: always
-  # Anderer Port als der MCP Server aus Kapitel 12 (7070), damit beide parallel laufen können
+  # Anderer Port als der MCP-Server aus Kapitel 12 (7070), damit beide parallel laufen können
   port: 7071
 
 management:

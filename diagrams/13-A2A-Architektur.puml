@@ -1,0 +1,26 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultTextAlignment center
+skinparam nodesep 70
+skinparam ranksep 60
+
+actor "Kunde" as Kunde
+
+component "Chatbot\n(Port 8080)" as Chatbot
+
+component "Bestell-Agent\n(Port 7072)\n7 Bestell-Tools" as OrderAgent
+component "Produktberater-Agent\n(Port 7073)\n3 Produkt-Tools" as ProductAdvisorAgent
+
+component "MCP Server\nProdukt- und Bestellverwaltung\n(Port 7071)" as McpServer
+
+Kunde --> Chatbot : Chat
+
+Chatbot --> OrderAgent : A2A
+Chatbot --> ProductAdvisorAgent : A2A
+
+OrderAgent --> McpServer : MCP
+ProductAdvisorAgent --> McpServer : MCP
+
+@enduml

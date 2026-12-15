@@ -27,6 +27,15 @@
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-mcp-client</artifactId>
         </dependency>
+        <!-- Session Memory, ein Gedächtnis pro A2A-Kontext -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-session-advisor</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-autoconfigure-model-session</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>

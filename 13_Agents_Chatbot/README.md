@@ -31,6 +31,9 @@ Kunde ──► ChatAgent ──────────────────
    `RemoteAgentTools` macht daraus Tools für den ChatAgent. Name und Beschreibung des Tools stammen aus der Agent-Card.
 3. **Aufrufen:** Entscheidet das LLM des ChatAgent, ein Tool aufzurufen, sendet `RemoteAgent` den Auftrag per A2A an den Agenten
    und wartet auf den Task mit dem Ergebnis (Artefakt).
+4. **Erinnern:** Der ChatAgent übergibt die ID seiner Session im Tool-Kontext. `RemoteAgent` sendet sie als Kontext-ID
+   (`contextId`) der A2A-Nachricht. Agent 2 und 3 führen pro Kontext-ID eine eigene Session (`SessionAdvisors`). So kennen sie
+   die vorherigen Aufträge aus demselben Gespräch, aber nicht das Gespräch mit dem Kunden.
 
 ## Starten
 

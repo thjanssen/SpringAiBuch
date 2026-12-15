@@ -47,10 +47,11 @@ public class RemoteAgent {
 
     /**
      * Sendet den Auftrag an den Agenten und wartet auf sein Ergebnis.
+     * Aufträge mit derselben Kontext-ID gehören zum selben Gespräch.
      * Fehler werden als Text zurückgegeben, damit das LLM sie dem Kunden erklären kann.
      */
-    public String send(String request) {
-        logger.debug("A2A -> {}: {}", agentCard.name(), request);
+    public String send(String request, String contextId) {
+        logger.debug("A2A -> {} (Kontext {}): {}", agentCard.name(), contextId, request);
 
         var result = new CompletableFuture<String>();
         BiConsumer<ClientEvent, AgentCard> consumer = (event, card) -> {
@@ -62,15 +63,15 @@ public class RemoteAgent {
             }
         };
 
-        try {
-            var client = Client.builder(agentCard)
-                    .clientConfig(new ClientConfig.Builder().setAcceptedOutputModes(List.of("text")).build())
-                    .withTransport(JSONRPCTransport.class, new JSONRPCTransportConfig())
-                    .addConsumer(consumer)
-                    .streamingErrorHandler(result::completeExceptionally)
-                    .build();
+        try (var client = Client.builder(agentCard)
+                .clientConfig(new ClientConfig.Builder().setAcceptedOutputModes(List.of("text")).build())
+                .withTransport(JSONRPCTransport.class, new JSONRPCTransportConfig())
+                .addConsumer(consumer)
+                .streamingErrorHandler(result::completeExceptionally)
+                .build()) {
             client.sendMessage(Message.builder()
                     .role(Message.Role.ROLE_USER)
+                    .contextId(contextId)
                     .parts(List.of(new TextPart(request)))
                     .build());
 
@@ -97,8 +98,9 @@ public class RemoteAgent {
                     .map(RemoteAgent::text)
                     .collect(Collectors.joining("\n"));
             result.complete(artifactText);
-        } else if (state == TaskState.TASK_STATE_INPUT_REQUIRED) {
-            // Der Agent braucht weitere Angaben, die der ChatAgent beim Kunden erfragen kann
+        } else if (state.isInterrupted()) {
+            // Der Agent braucht weitere Angaben (INPUT_REQUIRED) oder eine Anmeldung (AUTH_REQUIRED),
+            // die der ChatAgent beim Kunden erfragen kann
             result.complete("Der Agent %s benötigt weitere Angaben: %s".formatted(agentCard.name(), statusText(task)));
         } else if (state.isFinal()) {
             result.complete("Der Agent %s konnte den Auftrag nicht ausführen (Status %s). %s"

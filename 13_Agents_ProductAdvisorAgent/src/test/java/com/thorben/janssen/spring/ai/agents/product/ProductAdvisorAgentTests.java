@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Ruft den Agenten wie ein anderer Agent über das A2A-Protokoll auf.
  * <p>
- * Benötigt den laufenden MCP Server (13_Agents_MCPServer auf Port 7071) und einen OpenAI API Key.
+ * Benötigt den laufenden MCP-Server (13_Agents_MCPServer auf Port 7071) und einen OpenAI API Key.
  * Der Agent läuft im Test auf einem eigenen Port, damit er neben einem gestarteten Agenten laufen kann.
  * Die Agent-Card enthält die eigene URL, deshalb wird ein fester und kein zufälliger Port verwendet.
  */
@@ -49,7 +49,7 @@ class ProductAdvisorAgentTests {
     void agentAnswersOverA2A() throws Exception {
         var response = sendMessage("Welche Produkte eignen sich zum Schreiben?");
 
-        // Die Preise kennt nur der Agent aus den Daten des MCP Servers
+        // Die Preise kennt nur der Agent aus den Daten des MCP-Servers
         assertTrue(response.contains("Bleistift"), response);
         assertTrue(response.matches("(?s).*(0[.,]80|1[.,]50).*"), response);
     }

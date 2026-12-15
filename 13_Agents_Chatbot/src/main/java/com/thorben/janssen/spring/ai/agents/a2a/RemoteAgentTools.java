@@ -6,13 +6,12 @@ import org.a2aproject.sdk.spec.AgentCard;
 import org.a2aproject.sdk.spec.AgentSkill;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.ai.support.ToolCallbacks;
+import org.springframework.ai.chat.model.ToolContext;
 import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.tool.function.FunctionToolCallback;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.stream.Collectors;
 
 /**
@@ -26,6 +25,9 @@ import java.util.stream.Collectors;
 public class RemoteAgentTools implements ToolCallbackProvider {
 
     private static final Logger logger = LoggerFactory.getLogger(RemoteAgentTools.class);
+
+    /** Schlüssel der Session-ID im Tool-Kontext */
+    public static final String SESSION_ID = "sessionId";
 
     public record AgentRequest(
             @JsonPropertyDescription("Der vollständige, eigenständig verständliche Auftrag an den Agenten. "
@@ -60,10 +62,17 @@ public class RemoteAgentTools implements ToolCallbackProvider {
 
     static ToolCallback toToolCallback(RemoteAgent agent) {
         return FunctionToolCallback
-                .<AgentRequest, String>builder(toolName(agent.agentCard()), request -> agent.send(request.request()))
+                .<AgentRequest, String>builder(toolName(agent.agentCard()),
+                        (request, toolContext) -> agent.send(request.request(), sessionId(toolContext)))
                 .description(toolDescription(agent.agentCard()))
                 .inputType(AgentRequest.class)
                 .build();
+    }
+
+    // Der ChatAgent übergibt die ID seiner Session im Tool-Kontext. Die anderen Agenten nutzen sie als A2A-Kontext-ID
+    // und führen so je eine eigene Session für das Gespräch.
+    private static String sessionId(ToolContext toolContext) {
+        return toolContext == null ? null : (String) toolContext.getContext().get(SESSION_ID);
     }
 
     /** Tool-Namen dürfen nur Buchstaben, Ziffern, Unterstrich und Bindestrich enthalten. */

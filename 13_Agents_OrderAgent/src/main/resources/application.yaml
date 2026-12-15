@@ -5,6 +5,8 @@ spring:
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
+      chat:
+        model: gpt-5.4-mini
     mcp:
       client:
         streamable-http:
@@ -17,7 +19,7 @@ server:
 
 a2a:
   # Das A2A SDK beendet blockierende Aufrufe standardmäßig nach 30 Sekunden.
-  # Ein Agent mit LLM-Aufrufen und Tool-Calls braucht länger.
+  # Ein Agent mit LLM-Aufrufen und Tool-Calls kann länger brauchen.
   blocking:
     agent:
       timeout:

@@ -6,7 +6,7 @@ skinparam responseMessageBelowArrow true
 
 actor "User" as User
 participant "ChatClient" as Client
-participant "ToolCallAdvisor" as Advisor
+participant "ToolCallingAdvisor" as Advisor
 participant "Nachgelagerte Advisor" as Chain
 participant "ChatModel / LLM" as Model
 participant "ToolCallingManager" as Manager
