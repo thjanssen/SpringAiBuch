@@ -12,7 +12,7 @@ import reactor.core.publisher.Flux;
 
 public class ResponseFormatAdvisor implements CallAdvisor, StreamAdvisor {
 
-    private static final String DEFAULT_INSTRUCTIONS = "Always answer in at least 2 but not more than 15 complete sentences.";
+    private static final String DEFAULT_INSTRUCTIONS = "Beantworte die Frage in mindestens 2, aber nicht mehr als 15 vollständigen Sätzen.";
     private static final String DEFAULT_SYSTEM_MESSAGE_FORMAT = "%s %s";
     private static final int DEFAULT_ORDER = 0;
     private final int order;
@@ -20,8 +20,8 @@ public class ResponseFormatAdvisor implements CallAdvisor, StreamAdvisor {
     private final String instructions;
 
     public ResponseFormatAdvisor(String instructions, String systemMessageFormat, int order) {
-        Assert.notNull(instructions, "Failure response must not be null!");
-        Assert.notNull(systemMessageFormat, "System message format must not be null!");
+        Assert.notNull(instructions, "Anweisungen dürfen nicht null sein!");
+        Assert.notNull(systemMessageFormat, "Das Format des Systemprompts darf nicht null sein!");
         this.instructions = instructions;
         this.order = order;
         this.systemMessageFormat = systemMessageFormat;
@@ -42,10 +42,10 @@ public class ResponseFormatAdvisor implements CallAdvisor, StreamAdvisor {
     }
 
     /**
-     * Add the provided format instructions to the system message
-     * @param chatClientRequest the original request
-     * @param instructions the format instructions to be added to the system message
-     * @return the enhance {@link ChatClientRequest}
+     * Fügt die Formatierungsanweisungen zum Systemprompt hinzu
+     * @param chatClientRequest die ursprüngliche Anfrage
+     * @param instructions die Formatierungsanweisungen
+     * @return der erweiterte {@link ChatClientRequest}
      */
     private ChatClientRequest enhanceSystemMessage(ChatClientRequest chatClientRequest, String instructions) {
         Prompt enhancedPrompt = chatClientRequest.prompt().augmentSystemMessage(String.format(this.systemMessageFormat, chatClientRequest.prompt().getSystemMessage().getText(), instructions));

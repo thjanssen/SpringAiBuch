@@ -1,6 +1,5 @@
 package com.thorben.janssen.spring.ai.mcpclient.service;
 
-import com.vaadin.copilot.shaded.bouncycastle.jcajce.provider.asymmetric.mldsa.MLDSAKeyFactorySpi;
 import io.modelcontextprotocol.spec.McpSchema;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

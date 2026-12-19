@@ -1,12 +1,10 @@
 spring:
   application:
-    name: 13_Agents_ProductAdvisorAgent
+    name: Agents_ProductAdvisorAgent
 
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
-      chat:
-        model: gpt-5.4-mini
     mcp:
       client:
         streamable-http:

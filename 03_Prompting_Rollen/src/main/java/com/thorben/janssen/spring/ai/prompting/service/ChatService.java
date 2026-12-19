@@ -34,7 +34,6 @@ public class ChatService {
         // chatClient = chatClientBuilder
         //         // OpenAI-spezifische Systemkonfiguration
         //         .defaultOptions(OpenAiChatOptions.builder()
-        //                 .model("gpt-5")
         //                 .reasoningEffort("low")
         //                 .maxCompletionTokens(1500))
         //         .defaultAdvisors(SimpleLoggerAdvisor.builder().build())

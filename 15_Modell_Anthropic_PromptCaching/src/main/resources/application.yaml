@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 15_Modell_Anthropic_PromptCaching
+    name: Modell_Anthropic_PromptCaching
 
   ai:
     anthropic:

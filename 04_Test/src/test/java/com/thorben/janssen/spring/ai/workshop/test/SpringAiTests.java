@@ -40,6 +40,7 @@ class SpringAiTests {
         var response = chatService.chat(question).collect(Collectors.joining()).block();
         logger.info("LLM Antwort: "+response);
 
+        chatClientBuilder.defaultAdvisors(SimpleLoggerAdvisor.builder().build());
         var evaluator = RelevancyEvaluator.builder().chatClientBuilder(chatClientBuilder).build();
         var documents = List.of(
                 new Document("Eine metrische Tonne wiegt 1000kg.")

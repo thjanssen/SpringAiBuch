@@ -1,6 +1,6 @@
 spring:
   application:
-    name: ChatMemory_JDBC
+    name: ChatMemory_WindowJdbc
 
   ai:
 #    ollama:

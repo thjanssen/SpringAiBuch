@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 04_Test_Testcontainers
+    name: Test_TestcontainersDockerModelRunner
 
   ai:
     openai:

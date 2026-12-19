@@ -18,6 +18,9 @@ spring:
     url: jdbc:h2:file:./db/session
     username: sa
     password:
+  web:
+    error:
+      include-message: always
 
 logging:
     level:
@@ -26,7 +29,3 @@ logging:
           ai: DEBUG
           web: DEBUG
           jdbc: DEBUG
-
-server:
-  error:
-    include-message: always

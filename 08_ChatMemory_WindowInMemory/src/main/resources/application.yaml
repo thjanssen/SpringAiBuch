@@ -1,6 +1,6 @@
 spring:
   application:
-    name: ChatMemory_Default
+    name: ChatMemory_WindowInMemory
 
   ai:
     

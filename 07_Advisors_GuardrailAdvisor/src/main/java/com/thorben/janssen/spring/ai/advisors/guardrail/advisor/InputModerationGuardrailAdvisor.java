@@ -1,30 +1,34 @@
 package com.thorben.janssen.spring.ai.advisors.guardrail.advisor;
 
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.ai.chat.client.ChatClientRequest;
 import org.springframework.ai.chat.client.ChatClientResponse;
 import org.springframework.ai.chat.client.advisor.api.CallAdvisor;
 import org.springframework.ai.chat.client.advisor.api.CallAdvisorChain;
 import org.springframework.ai.chat.client.advisor.api.StreamAdvisor;
 import org.springframework.ai.chat.client.advisor.api.StreamAdvisorChain;
-import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.model.ChatResponse;
-import org.springframework.ai.chat.model.Generation;
-import org.springframework.ai.moderation.*;
-import reactor.core.publisher.Flux;
+import org.springframework.ai.chat.model.GuardrailRefusal;
+import org.springframework.ai.moderation.Categories;
+import org.springframework.ai.moderation.ModerationModel;
+import org.springframework.ai.moderation.ModerationPrompt;
+import org.springframework.ai.moderation.ModerationResponse;
+import org.springframework.ai.moderation.ModerationResult;
 
-import java.util.List;
-import java.util.Map;
+import reactor.core.publisher.Flux;
 
 public class InputModerationGuardrailAdvisor implements CallAdvisor, StreamAdvisor {
 
-    private static final String DEFAULT_MODERATION_MESSAGE = "Your request was blocked by moderation.";
+    private static final String DEFAULT_FAILURE_MESSAGE = "Deine Anfrage wurde abgelehnt, da sie gegen unsere Richtlinien verstößt.";
 
-    private final String moderationMessage;
+    private final String failureMessage;
 
     private final ModerationModel moderationModel;
 
-    public InputModerationGuardrailAdvisor(String moderationMessage, ModerationModel moderationModel) {
-        this.moderationMessage = moderationMessage;
+    public InputModerationGuardrailAdvisor(String failureMessage, ModerationModel moderationModel) {
+        this.failureMessage = failureMessage;
         this.moderationModel = moderationModel;
     }
     
@@ -51,7 +55,7 @@ public class InputModerationGuardrailAdvisor implements CallAdvisor, StreamAdvis
     }
 
     private ModerationResponse moderate(ChatClientRequest chatClientRequest) {
-        return this.moderationModel.call(new ModerationPrompt(chatClientRequest.prompt().getContents()));
+        return this.moderationModel.call(new ModerationPrompt(chatClientRequest.prompt().getUserMessage().getText()));
     }
 
     @Override
@@ -68,7 +72,7 @@ public class InputModerationGuardrailAdvisor implements CallAdvisor, StreamAdvis
         chatClientRequest.context().put("moderationResults", categories);
         return ChatClientResponse.builder()
                 .chatResponse(ChatResponse.builder()
-                        .generations(List.of(new Generation(new AssistantMessage(this.moderationMessage))))
+                        .generations(List.of(GuardrailRefusal.generation(this.failureMessage)))
                         .build())
                 .context(Map.copyOf(chatClientRequest.context()))
                 .build();
@@ -79,20 +83,20 @@ public class InputModerationGuardrailAdvisor implements CallAdvisor, StreamAdvis
     }
 
     public static final class Builder {
-        private String moderationMessage = DEFAULT_MODERATION_MESSAGE;
+        private String failureMessage = DEFAULT_FAILURE_MESSAGE;
         private final ModerationModel moderationModel;
 
         private Builder(ModerationModel moderationModel) {
             this.moderationModel = moderationModel;
         }
 
-        public Builder moderationMessage(String moderationMessage) {
-            this.moderationMessage = moderationMessage;
+        public Builder failureMessage(String failureMessage) {
+            this.failureMessage = failureMessage;
             return this;
         }
 
         public InputModerationGuardrailAdvisor build() {
-            return new InputModerationGuardrailAdvisor(this.moderationMessage, this.moderationModel);
+            return new InputModerationGuardrailAdvisor(this.failureMessage, this.moderationModel);
         }
     }
 }

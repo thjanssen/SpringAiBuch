@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 10_ToolCalling_Security
+    name: ToolCalling_Security
 
   ai:
     ollama:

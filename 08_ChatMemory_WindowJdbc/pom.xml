@@ -12,9 +12,6 @@
     <artifactId>08_ChatMemory_WindowJdbc</artifactId>
     <name>08_ChatMemory_JDBC</name>
     <description>Demo project for Spring AI</description>
-    <properties>
-        <spring-ai.version>2.1.0-RC1</spring-ai.version>
-    </properties>
     <dependencyManagement>
         <dependencies>
             <dependency>

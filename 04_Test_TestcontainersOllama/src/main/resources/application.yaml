@@ -1,13 +1,10 @@
 spring:
   application:
-    name: 04_Test_Testcontainers
+    name: Test_TestcontainersOllama
 
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
-    ollama:
-      chat:
-        model: qwen3
 
 logging:
   level:

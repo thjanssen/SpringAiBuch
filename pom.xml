@@ -31,7 +31,7 @@
     <properties>
         <java.version>21</java.version>
         <vaadin.version>25.3.5</vaadin.version>
-        <spring-ai.version>2.1.0</spring-ai.version>
+        <spring-ai.version>2.1.1</spring-ai.version>
         <spring-ai-a2a.version>0.4.0</spring-ai-a2a.version>
         <!-- Community-Projekt Spring AI Decision Extensions (DecisionJudge, DecisionEvaluator) -->
         <spring-ai-decision.version>0.5.0</spring-ai-decision.version>

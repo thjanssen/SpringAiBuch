@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 15_Modell_Anthropic_InferenceGeo
+    name: Modell_Anthropic_InferenceGeo
 
   ai:
     anthropic:

@@ -8,13 +8,12 @@ spring:
         model: qwen3:8b
     openai:
       api-key: ${OPENAI_API_KEY}
-    model:
-      moderation:
-        options:
-          model: omni-moderation-latest
 
   mvc:
     log-request-details: true
+  web:
+    error:
+      include-message: always
 
 logging:
     level:
@@ -25,7 +24,3 @@ logging:
       com:
         thorben:
           janssen: DEBUG
-
-server:
-  error:
-    include-message: always

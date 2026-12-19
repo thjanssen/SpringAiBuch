@@ -1,6 +1,6 @@
 spring:
   application:
-    name: Exp_Audio
+    name: MultiModality_Audio
 
   ai:
 #    ollama:

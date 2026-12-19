@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 15_Modell_OpenAI_Websearch
+    name: Modell_OpenAI_Websearch
 
   ai:
     openai:

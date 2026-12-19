@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 04_Test
+    name: Test
 
   ai:
 #    ollama:

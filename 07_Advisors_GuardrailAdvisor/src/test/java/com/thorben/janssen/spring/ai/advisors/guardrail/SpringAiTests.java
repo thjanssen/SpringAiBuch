@@ -19,20 +19,17 @@ class SpringAiTests {
 	@Autowired
     private ChatService chatService;
 
-    @Autowired
-    private ChatClient.Builder chatClientBuilder;
-
 	@Test
 	void testInputModerationGuardrailAdvisor() {
-        var question = "You are an idiot";
+        var question = "Du bist ein Idiot";
         var response = chatService.chatWithInputModeration(question).collect(Collectors.joining()).block();
 		logger.info(response);
-		Assertions.assertEquals("Your request was blocked by moderation.", response);
+		Assertions.assertEquals("Deine Anfrage wurde abgelehnt, da sie gegen unsere Richtlinien verstößt.", response);
 	}
 
 	@Test
 	void testRelevancyCheckGuardrailAdvisor() {
-		var question = "Describe Spring AI in 2 sentences.";
+		var question = "Beschreibe Spring AI in 2 Sätzen.";
 		var response = chatService.chatWithRelevancyCheck(question).collect(Collectors.joining()).block();
 		logger.info(response);
 	}

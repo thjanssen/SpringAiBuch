@@ -20,25 +20,18 @@ class AdvisorTests {
     @Autowired
     private ChatService chatService;
 
-    @Autowired
-    private ChatClient.Builder chatClientBuilder;
-
-    @Autowired
-    private OpenAiModerationModel moderationModel;
-
     @Test
     void testSafeGuardAdvisor() {
         var question = "Wieviele Meter sind eine Mile?";
         var response = chatService.chatWithSafeGuard(question).collect(Collectors.joining()).block();
         logger.info(response);
 
-        Assertions.assertNotNull(response);
-        Assertions.assertFalse(response.isEmpty());
+        Assertions.assertEquals("Diese Frage kann ich nicht beantworten.", response);
     }
 
     @Test
     void testResponseFormatAdvisor() {
-        var question = "What's the purpose of Spring AI?";
+        var question = "Wofür wird Spring AI verwendet?";
         var response = chatService.chatWithResponseFormat(question).collect(Collectors.joining()).block();
         logger.info(response);
 

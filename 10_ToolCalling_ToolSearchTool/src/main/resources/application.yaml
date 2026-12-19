@@ -1,12 +1,10 @@
 spring:
   application:
-    name: 10_ToolCalling_ToolSearchTool
+    name: ToolCalling_ToolSearchTool
 
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
-      chat:
-        model: gpt-5
 
   datasource:
     url: jdbc:hsqldb:file:db/orderDb

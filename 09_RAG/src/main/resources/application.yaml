@@ -6,7 +6,7 @@ spring:
     openai:
       api-key: ${OPENAI_API_KEY}
       chat:
-        model: gpt-5
+        model: gpt-6-luna
 
 logging:
   level:

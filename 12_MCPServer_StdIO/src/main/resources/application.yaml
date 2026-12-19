@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 12_MCPServer_StdIO
+    name: MCPServer_StdIO
   main:
     web-application-type: none
     banner-mode: off

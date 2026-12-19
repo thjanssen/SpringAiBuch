@@ -34,7 +34,7 @@ public class OrderTool {
         return orderRepository.findByCustomerName(customerName);
     }
 
-    @Tool(description = "Storniere die Bestellung")
+    @Tool(description = "Storniere die Bestellung", requiresConfirmation = true)
     public boolean cancelOrder(@ToolParam(description = "Die ID der Bestellung") Long orderId) {
         return orderRepository.findById(orderId)
                 .map(order -> {
@@ -44,7 +44,7 @@ public class OrderTool {
                 .orElse(false);
     }
 
-    @Tool(name = "createOrder", description = "Lege eine neue Bestellung an und gebe die ID zurück.")
+    @Tool(name = "createOrder", description = "Lege eine neue Bestellung an und gebe die ID zurück.", requiresConfirmation = true)
     public Order createOrder(String customer) {
         var order = new Order();
         order.setCustomerName(customer);
@@ -53,7 +53,7 @@ public class OrderTool {
         return order;
     }
 
-    @Tool(description = "Schließt die Bestellung ab. Eine abgeschlossene Bestellung kann nicht mehr storniert werden.")
+    @Tool(description = "Schließt die Bestellung ab. Eine abgeschlossene Bestellung kann nicht mehr storniert werden.", requiresConfirmation = true)
     public boolean placeOrder(@ToolParam(description = "Die ID der Bestellung") Long orderId) {
         return orderRepository.findById(orderId)
                 .map(order -> {
@@ -64,7 +64,7 @@ public class OrderTool {
                 .orElse(false);
     }
 
-    @Tool(description = "Fügt eine Bestellposition mit einem Produkt und der gewünschten zu der Bestellung der mit der übergebenen ID hinzu.")
+    @Tool(description = "Fügt eine Bestellposition mit einem Produkt und der gewünschten zu der Bestellung der mit der übergebenen ID hinzu.", requiresConfirmation = true)
     public Order addOrderPosition(
             @ToolParam(description = "Die ID der Bestellung.") Long orderId,
             @ToolParam(description = "Der Name des gewünschten Produkts.") String product,
@@ -86,7 +86,7 @@ public class OrderTool {
         return order;
     }
 
-    @Tool(description = "Löscht eine Bestellposition")
+    @Tool(description = "Löscht eine Bestellposition", requiresConfirmation = true)
     public Order removeOrderPosition(
             @ToolParam(description = "Die ID der zu löschenden Bestellposition") Long positionId) {
         var orderPosition = orderPositionRepository.findById(positionId).get();

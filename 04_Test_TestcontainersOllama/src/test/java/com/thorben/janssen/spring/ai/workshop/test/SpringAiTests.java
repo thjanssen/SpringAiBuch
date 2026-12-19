@@ -23,7 +23,9 @@ import org.testcontainers.ollama.OllamaContainer;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@SpringBootTest(properties = "spring.ai.ollama.chat.model=qwen3:4b")
+@SpringBootTest(properties = {
+        "spring.ai.model.chat=ollama",
+        "spring.ai.ollama.chat.model=qwen3:4b"})
 @Import(TestcontainersConfiguration.class)
 class SpringAiTests {
 

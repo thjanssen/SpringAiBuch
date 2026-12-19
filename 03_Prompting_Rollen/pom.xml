@@ -14,6 +14,8 @@
 
     <dependencies>
         <!-- Spring AI -->
+        <!-- Beim Modellwechsel müssen auch die application.yaml -->
+        <!-- und der ChatService-Konstruktor angepasst werden -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-ollama</artifactId>

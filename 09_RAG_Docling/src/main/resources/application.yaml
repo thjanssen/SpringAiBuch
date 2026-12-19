@@ -1,6 +1,6 @@
 spring:
   application:
-    name: RAG
+    name: RAG_Docling
 
   ai:
     openai:

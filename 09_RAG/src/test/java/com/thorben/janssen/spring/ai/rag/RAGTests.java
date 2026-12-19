@@ -26,7 +26,8 @@ class RAGTests {
 
 	@Test
 	void testRetrieval() {
-        var question = "Ich habe meine Bestellung vor 3 Wochen erhalten und möchte sie zurücksenden.";
+        var question = "Ich habe meine Bestellung vor 3 Wochen erhalten. Kann ich sie noch zurücksenden?";
+        // var question = "I received my order 3 weeks ago. Can I still return it?";
         var response = chatService.chat(question).collect(Collectors.joining()).block();
         logger.info(response);
 

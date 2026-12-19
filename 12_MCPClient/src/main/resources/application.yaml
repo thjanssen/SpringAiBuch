@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 12_MCPClient
+    name: MCPClient
 
   ai:
     openai:

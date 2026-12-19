@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 04_Test_DecisionEvaluator
+    name: Test_DecisionEvaluator
 
   ai:
     openai:

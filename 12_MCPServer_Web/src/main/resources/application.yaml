@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 12_MCPServer_Web
+    name: MCPServer_Web
 
   ai:
     mcp:

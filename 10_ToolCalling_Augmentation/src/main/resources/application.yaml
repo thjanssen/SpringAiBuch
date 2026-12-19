@@ -1,6 +1,6 @@
 spring:
   application:
-    name: 10_ToolCalling
+    name: ToolCalling_Augmentation
 
   ai:
     ollama:

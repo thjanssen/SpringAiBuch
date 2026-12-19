@@ -2,7 +2,6 @@ package com.thorben.janssen.spring.ai.workshop.test.service;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
@@ -11,7 +10,7 @@ public class ChatService {
 
     private final ChatClient chatClient;
 
-    public ChatService(@Qualifier("openAiChatClientBuilder") ChatClient.Builder chatClientBuilder) {
+    public ChatService(ChatClient.Builder chatClientBuilder) {
         this.chatClient = chatClientBuilder
                 .defaultAdvisors(
                     SimpleLoggerAdvisor.builder().build()

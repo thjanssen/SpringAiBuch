@@ -1,12 +1,12 @@
 spring:
   application:
-    name: 15_Modell_Anthropic_PromptCaching
+    name: Modell_Anthropic_WebSearch
 
   ai:
     anthropic:
       api-key: ${ANTHROPIC_API_KEY}
       chat:
-        model: claude-sonnet-4-5
+        model: claude-sonnet-4-6
         web-search-tool:
 #          max-uses: 3
           allowed-domains: thorben-janssen.com

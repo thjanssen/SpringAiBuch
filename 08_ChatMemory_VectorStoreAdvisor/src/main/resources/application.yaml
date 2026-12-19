@@ -1,15 +1,16 @@
 spring:
   application:
-    name: 08_ChatMemory_VectorStoreAdvisor
+    name: ChatMemory_VectorStoreAdvisor
 
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
-      chat:
-        model: gpt-5
 
   mvc:
     log-request-details: true
+  web:
+    error:
+      include-message: always
 
 logging:
     level:
@@ -17,8 +18,4 @@ logging:
         springframework:
           ai: DEBUG
           web: DEBUG
-      org.springframework.ai.openai.OpenAiEmbeddingModel: TRACE
-
-server:
-  error:
-    include-message: always
+        org.springframework.ai.openai.OpenAiEmbeddingModel: TRACE
