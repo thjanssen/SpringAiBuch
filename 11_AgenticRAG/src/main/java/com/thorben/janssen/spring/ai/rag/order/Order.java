@@ -18,6 +18,8 @@ public class Order {
 
     private LocalDate orderDate;
 
+    private LocalDate deliveryDate;
+
     @OneToMany(mappedBy = "order")
     private Set<OrderPosition>  orderPositions = new HashSet<>();
 
@@ -45,6 +47,14 @@ public class Order {
 
     public void setOrderDate(LocalDate orderDate) {
         this.orderDate = orderDate;
+    }
+
+    public LocalDate getDeliveryDate() {
+        return deliveryDate;
+    }
+
+    public void setDeliveryDate(LocalDate deliveryDate) {
+        this.deliveryDate = deliveryDate;
     }
 
     public Set<OrderPosition> getOrderPositions() {

@@ -1,7 +1,7 @@
 package com.thorben.janssen.spring.ai.tools;
 
 import com.thorben.janssen.spring.ai.tools.order.OrderTool;
-import com.thorben.janssen.spring.ai.tools.order.ProductAvailabiltyCheck;
+import com.thorben.janssen.spring.ai.tools.order.ProductAvailabilityCheck;
 import com.thorben.janssen.spring.ai.tools.order.ProductTool;
 import com.thorben.janssen.spring.ai.tools.service.ChatService;
 import org.junit.jupiter.api.Assertions;
@@ -34,7 +34,7 @@ class ToolTests {
 	private ProductTool productTool;
 
 	@MockitoSpyBean
-	private ProductAvailabiltyCheck productAvailabiltyCheck;
+	private ProductAvailabilityCheck productAvailabilityCheck;
 
 	@Test
 	void testTool_Annotation() throws InterruptedException {
@@ -77,7 +77,7 @@ class ToolTests {
 		logger.info(response);
 
 		// Validiere den Aufruf von ProductTool.getProducts
-		then(productAvailabiltyCheck).should(times(1))
+		then(productAvailabilityCheck).should(times(1))
 				.apply(argThat(input -> input.product().equals("Bleistift")));
 
 		Assertions.assertNotNull(response);

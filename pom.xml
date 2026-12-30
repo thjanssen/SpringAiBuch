@@ -110,6 +110,8 @@
         <module>09_RAG</module>
         <module>09_RAG_Docling</module>
         <module>10_ToolCalling</module>
+        <module>10_ToolCalling_ToolContext</module>
+        <module>10_ToolCalling_RAG</module>
         <module>10_ToolCalling_Augmentation</module>
         <module>10_ToolCalling_ToolSearchTool</module>
         <module>10_ToolCalling_Security</module>

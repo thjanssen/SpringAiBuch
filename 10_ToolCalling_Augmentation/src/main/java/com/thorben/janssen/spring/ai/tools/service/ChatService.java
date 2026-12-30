@@ -26,27 +26,27 @@ public class ChatService {
 
     private final ChatClient chatClient;
 
-public ChatService(ChatClient.Builder chatClientBuilder,
-                   SessionService sessionService,
-                   OrderTool orderTools,
-                   ToolCallback getProductsTool,
-                   ToolCallback checkProductAvailabilityTool) {
-    var augmentedOrderTools = AugmentedToolCallbackProvider
-            .<ToolAugmentation>builder()
-            .toolObject(orderTools)
-            .argumentType(ToolAugmentation.class)
-            .argumentConsumer(event -> {
-                logger.info("Augmentierter ToolCall - Tool: {} Reason: {} Anzahl ToolCalls: {}", event.toolDefinition().name(), event.arguments().reason(), event.arguments().numToolCall());
-            })
-            .removeExtraArgumentsAfterProcessing(false)
-            .build();
-    this.chatClient = chatClientBuilder
-            .defaultAdvisors(SimpleLoggerAdvisor.builder().build())
-            .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
-            .defaultTools(augmentedOrderTools, getProductsTool, checkProductAvailabilityTool)
-            .defaultSystem(SYSTEM_PROMPT)
-            .build();
-}
+    public ChatService(ChatClient.Builder chatClientBuilder,
+                    SessionService sessionService,
+                    OrderTool orderTools,
+                    ToolCallback getProductsTool,
+                    ToolCallback checkProductAvailabilityTool) {
+        var augmentedOrderTools = AugmentedToolCallbackProvider
+                .<ToolAugmentation>builder()
+                .toolObject(orderTools)
+                .argumentType(ToolAugmentation.class)
+                .argumentConsumer(event -> {
+                    logger.info("Augmentierter ToolCall - Tool: {} Reason: {} Anzahl ToolCalls: {}", event.toolDefinition().name(), event.arguments().reason(), event.arguments().numToolCall());
+                })
+                .removeExtraArgumentsAfterProcessing(true)
+                .build();
+        this.chatClient = chatClientBuilder
+                .defaultAdvisors(SimpleLoggerAdvisor.builder().build())
+                .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
+                .defaultTools(augmentedOrderTools, getProductsTool, checkProductAvailabilityTool)
+                .defaultSystem(SYSTEM_PROMPT)
+                .build();
+    }
 
     public Flux<String> chat(String message, UUID conversationId) {
         var response = chatClient.prompt(message)

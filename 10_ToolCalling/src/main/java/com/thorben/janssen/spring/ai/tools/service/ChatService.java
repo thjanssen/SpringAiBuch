@@ -21,10 +21,10 @@ public class ChatService {
     private final ChatClient chatClient;
 
     public ChatService(ChatClient.Builder chatClientBuilder,
-                       SessionService sessionService,
-                       OrderTool orderTools,
-                       ToolCallback getProductsTool,
-                       ToolCallback checkProductAvailabilityTool) {
+                        SessionService sessionService,
+                        OrderTool orderTools,
+                        ToolCallback getProductsTool,
+                        ToolCallback checkProductAvailabilityTool) {
         this.chatClient = chatClientBuilder
                 .defaultAdvisors(SimpleLoggerAdvisor.builder().build())
                 .defaultAdvisors(SessionAdvisors.builder(sessionService).build())

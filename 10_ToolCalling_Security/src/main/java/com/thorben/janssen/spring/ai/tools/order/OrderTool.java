@@ -34,7 +34,7 @@ public class OrderTool {
         return orderService.cancelOrder(orderId);
     }
 
-    @Tool(name = "createOrder", description = "Lege eine neue Bestellung an und gebe die ID zurück.")
+    @Tool(name = "createOrder", description = "Lege eine neue Bestellung an und gib sie zurück.")
     public Order createOrder(String customer) {
         return orderService.createOrder(customer);
     }
@@ -44,7 +44,7 @@ public class OrderTool {
         return orderService.placeOrder(orderId);
     }
 
-    @Tool(description = "Fügt eine Bestellposition mit einem Produkt und der gewünschten zu der Bestellung der mit der übergebenen ID hinzu.")
+    @Tool(description = "Fügt eine Bestellposition mit einem Produkt und der gewünschten Anzahl zu der Bestellung mit der übergebenen ID hinzu.")
     public Order addOrderPosition(
             @ToolParam(description = "Die ID der Bestellung.") Long orderId,
             @ToolParam(description = "Der Name des gewünschten Produkts.") String product,

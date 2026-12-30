@@ -1,5 +1,6 @@
 package com.thorben.janssen.spring.ai.observe;
 
+import io.micrometer.observation.ObservationRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.embedding.EmbeddingModel;
@@ -33,8 +34,10 @@ public class VectorStoreConfig {
     private ResourcePatternResolver resourcePatternResolver;
 
     @Bean
-    SimpleVectorStore simpleVectorStore(EmbeddingModel embeddingModel) throws IOException {
-        var simpleVectorStore = SimpleVectorStore.builder(embeddingModel).build();
+    SimpleVectorStore simpleVectorStore(EmbeddingModel embeddingModel, ObservationRegistry observationRegistry) throws IOException {
+        var simpleVectorStore = SimpleVectorStore.builder(embeddingModel)
+                .observationRegistry(observationRegistry)
+                .build();
         var vectorStoreFile = getVectorStoreFile();
         if (vectorStoreFile.exists()) {
             log.info("Vector Store File Exists,");

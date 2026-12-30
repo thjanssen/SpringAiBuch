@@ -5,6 +5,13 @@ spring:
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
+    chat:
+      client:
+        tool-search-advisor:
+          enabled: true
+          # Standard: regex
+          # Alternativen: lucene, vector (benötigt einen VectorStore), decision (benötigt ein DecisionModel)
+          # tool-index-type: decision
 
   datasource:
     url: jdbc:hsqldb:file:db/orderDb
@@ -27,6 +34,8 @@ logging:
           chat:
             client:
               advisor: DEBUG
+          tool:
+            toolsearch: DEBUG
       hibernate:
         SQL: DEBUG
         type:

@@ -1,7 +1,7 @@
 package com.thorben.janssen.spring.ai.tools;
 
 import com.thorben.janssen.spring.ai.tools.order.AvailabilityCheckInput;
-import com.thorben.janssen.spring.ai.tools.order.ProductAvailabiltyCheck;
+import com.thorben.janssen.spring.ai.tools.order.ProductAvailabilityCheck;
 import com.thorben.janssen.spring.ai.tools.order.ProductTool;
 import org.springframework.ai.session.InMemorySessionRepository;
 import org.springframework.ai.session.SessionRepository;
@@ -31,9 +31,9 @@ public class Config {
     }
 
 @Bean
-ToolCallback checkProductAvailabilityTool(ProductAvailabiltyCheck productAvailabiltyCheck) {
+ToolCallback checkProductAvailabilityTool(ProductAvailabilityCheck productAvailabilityCheck) {
     return FunctionToolCallback
-            .builder("checkProductAvailability", productAvailabiltyCheck)
+            .builder("checkProductAvailability", productAvailabilityCheck)
             .description("Prüft die Verfügbarkeit eines Produktes.")
             .inputType(AvailabilityCheckInput.class)
             .toolMetadata(ToolMetadata.builder().returnDirect(false).build())

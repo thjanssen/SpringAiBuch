@@ -44,7 +44,7 @@ public class OrderTool {
                 .orElse(false);
     }
 
-    @Tool(name = "createOrder", description = "Lege eine neue Bestellung an und gebe die ID zurück.", requiresConfirmation = true)
+    @Tool(name = "createOrder", description = "Lege eine neue Bestellung an und gib sie zurück.", requiresConfirmation = true)
     public Order createOrder(String customer) {
         var order = new Order();
         order.setCustomerName(customer);
@@ -64,12 +64,12 @@ public class OrderTool {
                 .orElse(false);
     }
 
-    @Tool(description = "Fügt eine Bestellposition mit einem Produkt und der gewünschten zu der Bestellung der mit der übergebenen ID hinzu.", requiresConfirmation = true)
+    @Tool(description = "Fügt eine Bestellposition mit einem Produkt und der gewünschten Anzahl zu der Bestellung mit der übergebenen ID hinzu.", requiresConfirmation = true)
     public Order addOrderPosition(
             @ToolParam(description = "Die ID der Bestellung.") Long orderId,
             @ToolParam(description = "Der Name des gewünschten Produkts.") String product,
             @ToolParam(description = "Die gewünschte Anzahl des Produkts.") int quantity) {
-        if (!new ProductAvailabiltyCheck(new ProductTool()).apply(new AvailabilityCheckInput(product)).isAvailable()) {
+        if (!new ProductAvailabilityCheck(new ProductTool()).apply(new AvailabilityCheckInput(product)).isAvailable()) {
             throw new IllegalArgumentException(String.format("The product %s is not available for this order.", product));
         }
 

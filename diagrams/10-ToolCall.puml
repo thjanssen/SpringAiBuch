@@ -24,15 +24,19 @@ loop bis keine Tool Calls mehr vorhanden sind
     Model --> Chain : Antwort mit Tool Call Anforderung
     Chain --> Advisor : Antwort mit Tool Call Anforderung
 
-    Advisor -> Manager : Tool ausführen
-    Manager -> Tool : call(toolInput, toolContext)
-    Tool --> Manager : Tool-Ergebnis
-    Manager --> Advisor : Tool-Ergebnis
+    alt Bestätigung erforderlich
+      Advisor -> Advisor : Antwort um angeforderte Bestätigungen erweitern\n(Schleife wird unterbrochen)
+    else keine Bestätigung erforderlich
+      Advisor -> Manager : Tool ausführen
+      Manager -> Tool : call(toolInput, toolContext)
+      Tool --> Manager : Tool-Ergebnis
+      Manager --> Advisor : Tool-Ergebnis
 
-    alt Tool-Ergebnis direkt zurückgeben
-      Advisor -> Advisor : Antwort aus Tool-Ergebnis erzeugen
-    else Tool-Ergebnis erneut an Modell senden
-      Advisor -> Advisor : Tool-Ergebnis zur Conversation History hinzufügen
+      alt Tool-Ergebnis direkt zurückgeben
+        Advisor -> Advisor : Antwort aus Tool-Ergebnis erzeugen\n(Schleife endet)
+      else Tool-Ergebnis erneut an Modell senden
+        Advisor -> Advisor : Tool-Ergebnis zur Conversation History hinzufügen
+      end
     end
 
   else keine Tool Calls

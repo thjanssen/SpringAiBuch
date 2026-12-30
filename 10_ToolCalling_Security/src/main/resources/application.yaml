@@ -24,6 +24,9 @@ spring:
           schema-generation:
             database:
               action: drop-and-create
+  reactor:
+    context-propagation: auto
+
 logging:
   level:
     org:

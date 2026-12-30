@@ -65,7 +65,7 @@ public class OrderService {
 
     @PreAuthorize("hasRole('CUSTOMER')")
     public Order addOrderPosition(Long orderId, String product, int quantity) {
-        if (!new ProductAvailabiltyCheck(new ProductTool()).apply(new AvailabilityCheckInput(product)).isAvailable()) {
+        if (!new ProductAvailabilityCheck(new ProductTool()).apply(new AvailabilityCheckInput(product)).isAvailable()) {
             throw new IllegalArgumentException(String.format("The product %s is not available for this order.", product));
         }
 
@@ -82,6 +82,7 @@ public class OrderService {
         return order;
     }
 
+    @PreAuthorize("hasRole('CUSTOMER')")
     public Order removeOrderPosition(Long positionId) {
         var orderPosition = orderPositionRepository.findById(positionId).get();
         var order = orderPosition.getOrder();

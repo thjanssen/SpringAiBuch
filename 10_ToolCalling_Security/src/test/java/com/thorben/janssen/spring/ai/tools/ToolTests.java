@@ -2,7 +2,7 @@ package com.thorben.janssen.spring.ai.tools;
 
 import com.thorben.janssen.spring.ai.tools.order.OrderService;
 import com.thorben.janssen.spring.ai.tools.order.OrderTool;
-import com.thorben.janssen.spring.ai.tools.order.ProductAvailabiltyCheck;
+import com.thorben.janssen.spring.ai.tools.order.ProductAvailabilityCheck;
 import com.thorben.janssen.spring.ai.tools.order.ProductTool;
 import com.thorben.janssen.spring.ai.tools.service.ChatService;
 import org.junit.jupiter.api.Assertions;

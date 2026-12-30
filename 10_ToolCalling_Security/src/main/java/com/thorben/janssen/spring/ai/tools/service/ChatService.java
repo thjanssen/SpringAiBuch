@@ -21,10 +21,10 @@ public class ChatService {
     private final ChatClient chatClient;
 
     public ChatService(ChatClient.Builder chatClientBuilder,
-                       SessionService sessionService,
-                       OrderTool orderTools,
-                       ToolCallback getProductsTool,
-                       ToolCallback checkProductAvailabilityTool) {
+                        SessionService sessionService,
+                        OrderTool orderTools,
+                        ToolCallback getProductsTool,
+                        ToolCallback checkProductAvailabilityTool) {
         this.chatClient = chatClientBuilder
                 .defaultAdvisors(SimpleLoggerAdvisor.builder().build())
                 .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
@@ -34,10 +34,9 @@ public class ChatService {
     }
 
     public Flux<String> chat(String message, UUID conversationId) {
-        var response = chatClient.prompt(message)
+        return chatClient.prompt(message)
                 .advisors(SessionAdvisors.session(conversationId.toString()))
-                .call();
-
-        return Flux.just(response.content());
+                .stream()
+                .content();
     }
 }

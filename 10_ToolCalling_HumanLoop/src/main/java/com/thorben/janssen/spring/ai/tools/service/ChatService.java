@@ -52,7 +52,7 @@ public class ChatService {
                 .defaultAdvisors(
                         SimpleLoggerAdvisor.builder().build())
                 .defaultAdvisors(SessionAdvisors.builder(sessionService).build())
-                .defaultToolCallbacks(toolCallbacks)
+                .defaultTools(orderTools)
                 .defaultSystem(SYSTEM_PROMPT)
                 .build();
     }
@@ -70,6 +70,19 @@ public class ChatService {
         return handleResponse(response, conversationId);
     }
 
+    private HumanInTheLoopResponse handleResponse(ChatResponse response, UUID conversationId) {
+        var output = response.getResult().getOutput();
+        if (!ToolCallDecisions.isAwaitingDecision(response)) {
+            return new HumanInTheLoopResponse(output.getText(), false);
+        }
+
+        pausedResponses.put(conversationId, response);
+        var tools = output.getToolCalls().stream().map(ToolCall::name).collect(Collectors.joining(", "));
+        return new HumanInTheLoopResponse(
+                String.format("Das LLM möchte folgende Tools ausführen: %s%nAntworte mit Ja, um die Tools auszuführen.", tools),
+                true);
+    }
+
     public HumanInTheLoopResponse decide(UUID conversationId, boolean allowed) {
         // remove stellt sicher, dass die Tools nur einmal ausgeführt werden
         var pausedResponse = pausedResponses.remove(conversationId);
@@ -77,7 +90,7 @@ public class ChatService {
             throw new IllegalStateException("Es gibt keine Tool-Aufrufe, die auf eine Entscheidung warten.");
         }
 
-        logger.info("Tool calls allowed: {}", allowed);
+        logger.info("Toolausführungen genehmigt: {}", allowed);
 
         // Spring AI erwartet für jeden Tool-Aufruf der Antwort eine Entscheidung
         var awaitingDecision = ToolCallDecisions.awaitingDecision(pausedResponse);
@@ -98,18 +111,5 @@ public class ChatService {
                 .chatResponse();
 
         return handleResponse(response, conversationId);
-    }
-
-    private HumanInTheLoopResponse handleResponse(ChatResponse response, UUID conversationId) {
-        var output = response.getResult().getOutput();
-        if (!ToolCallDecisions.isAwaitingDecision(response)) {
-            return new HumanInTheLoopResponse(output.getText(), false);
-        }
-
-        pausedResponses.put(conversationId, response);
-        var tools = output.getToolCalls().stream().map(ToolCall::name).collect(Collectors.joining(", "));
-        return new HumanInTheLoopResponse(
-                String.format("Das LLM möchte folgende Tools ausführen: %s%nAntworte mit Ja, um die Tools auszuführen.", tools),
-                true);
     }
 }
